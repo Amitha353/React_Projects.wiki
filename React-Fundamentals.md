@@ -53,3 +53,32 @@
 * A complete UI framework.
 * Custom "template expression" syntax - *, [],(), {{}}, $.
 * Typescript
+
+### Components
+* A react application or widget is built from a set of components.
+* Every react application has a single root component. The root component contains other components that in turn contain more components all organized into a tree.
+* Each component corresponds to an element in the DOM. The component is responsible for rendering the content of the element and handling any events that occur within it.
+* Components can be nested within one another - "Composing Components" - leads to reusability.
+* Nested components lead to nested DOM nodes.
+* The outer component owns the inner component.
+
+### Defining components
+`function Hello(props) {`
+   `return <h1>Hello at {props.now}</h1>`
+`}`
+* simple react definition.
+* function returns JSX, special syntax.
+* React needs to compile JSX to Javascript.
+### Rendering a Components
+`import ReactDOM from 'react-dom';`
+`import React from 'react';`
+
+`function Hello(props) {`
+   `return <h1>Hello at {props.now}</h1>`
+`}`
+
+`ReactDOM.render(<Hello now={new Date().toISOString()} />, document.getElementById('root'));`
+* The first argument to render is the JSX expression.
+* The second argument to render function is a DOM element.
+* The react component will be inserted into this DOM element.
+* Result : Hello at 2019-04-24T01:42:55:859z
