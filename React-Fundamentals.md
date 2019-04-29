@@ -256,3 +256,41 @@
   `state.showSum = !state.showSum;`
   `render();  `
 `}, 2000);`
+
+### Events
+* React provides a normalized event abstract called SyntheticEvents.
+* Dom events are the events that receive a react SyntheticEvents objects.
+
+#### preventDefault
+* Stop the browser from doing what it would normally do.
+`<input type="checkbox" \nonClick={(e) => { e.preventDefault(); }}/>`
+
+### Component Events
+* Domain events
+* Higher abstraction compared to browser events
+* Call a function prop
+* Data is sent out of the component
+
+### Ref
+* It is a way of accessing the underlying DOM elements that are wrapped by React components so that they can be modified imperatively.
+* It breaks reacts declarative rendering power.
+* 4 APIs
+  * findDOMNode
+  * getDOMNode
+  * callbackRef
+  * createRef()
+* Refs are used commonly in the class constructors of react components.
+* In the render method, the ref prop is associated with a DOM element.
+* Use the element is the various lifecycle hooks.
+
+### Model-view-intent Architecture
+* Client side architecture design.
+* It has three components
+  * Model - object that completely describes the state of the user interface.
+  * View - function that transforms the model into the user interface. Model is input to the view function and user interface is the output of the view function.
+  * Intent - User interface produces intent when user interacts with the UI.
+* It is a finite state machine.
+
+### State Container
+* Component that holds the model and controls updating to the model.
+* Redux - quality state container.
