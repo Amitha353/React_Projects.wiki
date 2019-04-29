@@ -10,3 +10,8 @@
 * Vanilla JS for templating.
 * Declarative -  React application is a set of components, each of which declaratively defines a mapping between some states and the desired user interface. The interface is only changed by changing the state.
 * Composable components - React components are self-contained units of functionality. They publish a simple interface that define their inputs as  properties and their outputs as callbacks. By implementing interfaces, React components can be freely nested within each other.
+
+### React environment
+* Required to use React with the build system.
+* The build system process many JavaScript files written with modern JavaScript such as ES2016 and React's JSX syntax and convert them into a format that could be loaded into browsers.
+* "create-react-app" defacto standard - it is a quality build system, but the application of bootstraps is extremely simple, lacking the functionality necessary for real-world applications like "state management" and "routing". Therefore, require to add more libraries on top.
