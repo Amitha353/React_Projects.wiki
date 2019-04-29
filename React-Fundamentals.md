@@ -15,3 +15,41 @@
 * Required to use React with the build system.
 * The build system process many JavaScript files written with modern JavaScript such as ES2016 and React's JSX syntax and convert them into a format that could be loaded into browsers.
 * "create-react-app" defacto standard - it is a quality build system, but the application of bootstraps is extremely simple, lacking the functionality necessary for real-world applications like "state management" and "routing". Therefore, require to add more libraries on top.
+
+### Setting Environment
+* npm install -g create-react-app
+* create-react-app click-counter
+* cd click-counter -> npm start
+
+### Advantages
+* A React application is a tree of React components.
+* A React component is a function that converts a model object into a piece of user interface.
+* Speed, due to separation of tracking UI changing and logic.
+* Simple model for server-side rendering.
+
+### Disadvantage
+* Library - limited in scope.
+* Productivity - simple & correct.
+* Complex tooling - build process - js -> JSX, packaging into scripts that works with browsers.
+
+### Architecture
+* A React application is a composed set of components. Each component has the design as shown below.
+* Props / State -> Render  -> DOM
+* Inputs to a component are props and states. The difference between the two is that state can change.
+* Flow of data - is all in one direction. From the model via render function to the document object model.
+* Props and States represent the "model".
+* The DOM is a result of rendering the model.
+* Changing the model results in changing the DOM. For the same input model the DOM is the same.
+* Once the DOM is rendered, it can generate events which feedback into the component state and trigger another render cycle.
+* Props/State ->  Render  -> DOM -> (events) - State
+* React maintains it's own document obstruction. A component's render function updates the fake document object model known as the Virtual DOM which is extremely fast. React framework compares it's fake document object model to the current state of the real document object model and update the real document object model in the most efficient way possible.
+
+### React vs Angular
+#### React
+* Renders UI and handles events.
+* Uses Javascript for view logic.
+* Javascript/Typescript
+#### Angular
+* A complete UI framework.
+* Custom "template expression" syntax - *, [],(), {{}}, $.
+* Typescript
