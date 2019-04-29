@@ -162,3 +162,97 @@
 `ReactDOM.render(<Sum a={4} b={2}/>, document.getElementById('root'));`
 
 * Typescript and Flow - superior for associating types with the data.
+
+### Testing Components
+* Jest - testing framework.
+
+`describe("When setting up testing", () => {`
+   `it("should fail", () => {`
+       `expect(1 + 1).toBe(3);`
+  `})`
+`})`
+
+`* npm test`
+`* install enzyme `
+`(npm i --save-dev enzyme enzyme-adapter-react-16)`
+
+### JSX
+* It is an external domain specific language optimised for generating XML-like documents.
+* It supports xml-like syntax in Javascript.
+* The JSX transformer preprocesses the JSx and converts each element into its javascript function call. 
+* Each JSX react element is converted into a call to react.
+
+#### JSX
+`<Sum a={4} b={3} />`
+#### JavaScript
+`React.createElement(`
+ `Sum,`
+ `{a:4, b:3},`
+ `null`
+`)`
+* 1st element -> react components
+* 2nd argument -> props collected as objects.
+* 3rd element -> children of the react component.
+
+#### JSX
+`<h1>`
+  `<Sum a={4} b={3} />`
+`</h1>`
+#### JavaScript
+`React.createElement(`
+ `'h1',`
+  `null,`
+  `React.createElement(`
+   `Sum,`
+   `{a:4, b:3},`
+   `null  )`
+`)`
+
+### Props in JSX
+* JSX attributes become component props
+`<Hello now={new Date().toISOString()} />`
+* Hello -> React component
+* now -> JSX attribute
+* {new Date().toISOString()} -> JSX attribute expression.
+
+`<Hello now="Literal supplied to attributes" />`
+
+### Unescaping Content
+`function DangerContainer(props) {`
+ `return <p dangerouslySetInnerHTML={{__html:props.dangerous}} />;`
+`}`
+
+`ReactDOM.render(<DangerContainer dangerous="<strong>HELLO</strong>" />, document.getElementById('root')`
+`);`
+
+### Child Expressions and Elements
+`function Sum({a,b}) {`
+  `return <h1>{a} + {b} = {a + b}</h1>;`
+`}`
+
+`function ConditionalDisplay(props) {`
+  `return (<div>`
+      `{props.isVisible ? props.children : null}`
+  `</div>);`
+`}`
+`ConditionalDisplay.propTypes  = {`
+  `isVisible: PropTypes.bool.isRequired`
+`};`
+
+`const state = {`
+  `showSum: true`
+`};`
+
+`function render() {`
+  `ReactDOM.render(<ConditionalDisplay isVisible={state.showSum}>`
+                  `<h1>A <span>Sum</span></h1>`
+                    `<Sum a={4} b={2} />`
+                  `</ConditionalDisplay>,`
+    `document.getElementById('root')`
+  `);`
+`};`
+
+`setInterval(()=> {`
+  `state.showSum = !state.showSum;`
+  `render();  `
+`}, 2000);`
