@@ -81,4 +81,84 @@
 * The first argument to render is the JSX expression.
 * The second argument to render function is a DOM element.
 * The react component will be inserted into this DOM element.
-* Result : Hello at 2019-04-24T01:42:55:859z
+* Result : `Hello at 2019-04-24T01:42:55:859z`
+
+### Props
+* JSX can represent two types of elements.
+* React elements can represent DOM tags like div - written in lowercase, attributes passed on these elements are set on rendered DOM nodes.
+
+`<div id="mydiv"></div>`
+* User-defined elements must have an identifier starting with uppercase, attributes are set as a single object.
+`<Sum a={4} b={2}/>`
+`function Sum(props) {`
+ `return <h1>`
+      `{props.a} + {props.b} = {props.a + props.b}`
+ `</h1>`
+`}`
+`ReactDOM.render(<Sum a={4} b={2}/>, document.getElementById('root'));`
+
+### Class Components
+* React Components have two ways to representation.
+1. function - shown above
+2. class
+
+`class Sum extends React.Component {`
+   `render() {`
+      `return <h1>`
+         `{props.a} + {props.b} = {props.a + props.b}`
+      `</h1>;`
+  `}`
+`}`
+`ReactDOM.render(<Sum a={4} b={2} />, document.getElementById('root'));`
+
+### Component Lifecycle
+* React class components enable to override lifecycle methods if required to perform operations at particular times in a component's lifecycle.
+#### Mounting
+1. constructor
+2. componentWillMount
+3. render
+4. componentDidMount
+
+#### Updating
+1. componentWillReceiveProps
+2. shouldComponentUpdate
+3. componentWillUpdate
+4. render
+5. componentDidUpdate
+
+### States
+* It's an alternative way for components to hold data. Alternative component data container.
+* Props are values passed in from components parents.
+* State is local, mutable data that can be created and modified within the component.
+* With state is to be used then component must be in a "class" format.
+* Need to use the setState function to update the state value rather than directly updating the value.
+
+### setState
+* The setState method merges the new state with the old state.
+* All of the previous state remains unless overwritten.
+* It changes the state of the component and also causes the component to be re-rendered.
+* For performance reasons setState calls are batched. There is no guarantee  that the state change will occur immediately.
+
+`prev State = {a:1, b:2} `
+`next State = {b:3, c:4}`
+`current state = {a:1, b:3, c:4}`
+
+### Prop Validation
+* React components can validation the props being passed by defining "PropTypes" object.
+* PropTypes specifies the allowed value for each key. (run-time validation).
+* Runtime validation
+`import PropTypes from 'prop-types';`
+
+`function Sum(props) {`
+   `return <h1>`
+     `{props.a} + {props.b} = {props.a + props.b}`
+    `</h1>`
+`}`
+
+`Sum.propTypes = {`
+`a: PropTypes.number.isRequired,`
+`b: PropTypes.number.isRequired,`
+`}`
+`ReactDOM.render(<Sum a={4} b={2}/>, document.getElementById('root'));`
+
+* Typescript and Flow - superior for associating types with the data.
