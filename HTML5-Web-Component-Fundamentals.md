@@ -150,3 +150,119 @@ Be consistent.
 `document.body.appendChild(new SlickTabs());`
 or use it on the HTML page
 `<slick-tabs></slick-tabs>`
+
+#### Extending Custom Elements is also possible.
+* XFooProto can be extended by XFooExtended
+  `var XFooProto = Object.create(HTMLElement.prototype);`
+  `document.registerElement('x-foo');`
+  `document.body.appendChild(new XFooProto());`
+
+  `var XFooExtended = document.registerElement('x-foo=extended', {`
+    `prototype: XFooProto,`
+   `extends: 'x-foo'`
+  `});`
+
+#### Four Ways To Instantiate Custom Elements
+1. Markup
+    `<pluralsight-comment>`
+2.  new operator
+     `var comment = new PluralsightComment();`
+##### Here we need to use the createElement method to instantiate the element and append it to the DOM.
+3.  createElement
+     `var comment = document.createElement('pluralsight-comment);`
+##### Require to append it to the DOM separately.
+4. innerHTML
+   `el.innerHTML = <pluralsight-comment />`
+##### Need to utilize the innerHTML method to add the custom element to the page.
+###### Web Component 4 (Instantiate Custom Elements)
+
+### Three Ways to Instantiate Extended Custom Elements
+1. Declare in markup
+`<button is="super-button">`
+   * superButton is extending the button native HTML element.
+   * Is a relationship.
+2. Javascript
+   `var button = document.createElement('button','super-button');`
+   * 1st parameter - 'button' -> element want to extend.
+   * 2nd Parameter - 'super-button' -> extension to apply to the base HTML element.
+3. New Operator
+   `document.body.appendChild(new SuperButton());`
+##### Web component 5 -> Instantiate Extended Custom Element 
+* Can create custom element.
+* As well as extend native HTML element.
+* Means to make custom elements act and feel fully native.
+
+#### Lifecycle Callback Methods
+* 4 methods.
+* These methods provide hooks that allow injecting behavior, performance cleanup, or initializing the element through the lifecycle.
+* Optional
+* These custom elements allow the custom element to feel native.
+   * `createdCallback` -> Instance is created
+   * `attachedCallback` -> Instance inserted into DOM.
+   * `detachedCallback` -> Instance removed from DOM.
+   * `attributeChangedCallback` -> Attributes are added, removed , or updated.   
+###### Web component-6 (callback methods)
+
+#### Namespacing Approaches
+* dashes
+* Prefix tag names with unique namespaces to avoid naming conflicts.
+- `Company Name`, `Brand Name`, `Application Name`, `GitHub Username`;
+
+### Module 4
+#### Shadow DOM Fundamentals
+* Helps solve:
+  1. Accidentally styling others parts of the page.
+  2. Avoid other people accidentally styling our component.
+  3. Hide our markup from accidental manipulation.
+
+#### Two DOM(Document Object Model)
+1. Light DOM:
+ * Developer tools -> elements tab -> elements.
+2.  Shadow DOM:
+  * The DOM that hides away complexity.
+3. Logical DOM:
+  * Umbrella term -> Light DOM and Shadow DOM together.
+
+#### Shadow DOM is Already Used Today
+ `<input type="range">`
+    `<video controls width="250"></video>`
+ `<input type="date" />`
+* All these elements utilize Shadow DOM to hide their complex markup and styling.
+###### Web component 7 (Native HTML Elements)
+
+#### Shadow DOM Hacks
+* Shadow DOM encapsulates DOM Subtrees and styles.(Thus far most HTML pages have had a single tree of DOM elements, all connected to a shared root, HTML tag).
+* Shadow DOM gives the power to define DOM Subtrees, little pieces of DOM that can't be traversed through traditional selectors
+1. iframes
+  * iframes are commonly used to assure separate scope and style.
+  * Google's map and YouTube video.
+   `<iframe>`
+  * It is a popular hack to get Shadow DOM like behavior without actually having support for Shadow DOM.
+  * iframe is designed to embed another full document within the current HTML document.
+  * Here the parent DOM and iframe's documents are separate and in order to access the iframe's DOM to access the values looking required. (iframe is clunky to read.)
+  * On the otherhand web components offer an elegant way to expose a clean API for accessing values of custom elements.
+  * Shadow DOM is like an iframe but more user-friendly.
+  * iframe are undescriptive.(Imagine creating a page using a set of five iframes each contains one component. Each component would need a separate URL to host the iframe's content).
+  * Iframe -> excessive encapsulation. No clean API.
+  * Clunky to read.
+ * Undescriptive.
+ * Excesssive encapsulation.
+ * No clean API.
+2. Canvas
+  <canvas>
+  * The canvas tag allows to create rich interactions via a vector-based API. 
+  * Items rendered in a canvas tag are hindered by low accessibility.
+  * Search Engine Optimization (SEO) issues.
+  * Can't easily compile.
+  * Can't extend existing elements. 
+  * Canvas was created as a drawing application.
+
+#### Create a Shadow DOM
+* Simple 3 step process
+   1. Select shadow host
+    (Shadow host is an element in the Light DOM that will wrap the shadow-root.)
+   2. Create a shadow root.
+   3. Add elements.
+       * innerHTML (accepts a string of markup and appends it to the DOM);
+       * appendChild (appends a element to a given parent). 
+##### Web component- 8 (Shadow DOM)
