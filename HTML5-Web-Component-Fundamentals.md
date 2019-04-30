@@ -249,7 +249,7 @@ or use it on the HTML page
  * Excesssive encapsulation.
  * No clean API.
 2. Canvas
-  <canvas>
+  `<canvas>`
   * The canvas tag allows to create rich interactions via a vector-based API. 
   * Items rendered in a canvas tag are hindered by low accessibility.
   * Search Engine Optimization (SEO) issues.
@@ -266,3 +266,99 @@ or use it on the HTML page
        * innerHTML (accepts a string of markup and appends it to the DOM);
        * appendChild (appends a element to a given parent). 
 ##### Web component- 8 (Shadow DOM)
+
+#### Shadow DOM concepts
+* Shadow DOM Host
+ * It is an element in the Light DOM that is hosting our Shadow DOM.
+  `<html>`
+    `<head>...</head>`
+    `<body>`
+       `<div id="shadow-host">`
+          `#shadow-root`
+              `<h1>Hello World from Shadow DOM!</h1>`
+       `<div>`
+    `</body>`
+  `</html>`
+
+* Shadow Boundary
+   - Ordinary CSS selectors inside shadow root only match/style the Shadow DOM.
+   - Styles in the Shadow DOM don't cross-over the Shadow Boundary. There are a few exceptions.
+   - The shadow boundary exists in the shadow-root.
+   - The shadow Boundary is a concept no actual manifestation of the Shadow Boundary. Boundary between the Light DOM and the Shadow DOM.
+   - Barrier that separates the light DOM from the Shadow DOM.
+   - Encapsulated DOM Subtree.
+   - Keeps styles in main document from styling the Shadow DOM and vice-versa.
+
+### Benefits of Shadow Boundary Benefits
+* Simpler Selectors
+* Simpler Markup
+* Enhanced Readability
+* Avoids Accidental Styling
+ `<style>`
+  `#employees ul.developer { color.red }`
+ `</style>`
+ `<style>`
+   `body { color: red }`
+ `</style>`
+
+#### ShadowRoot DOM Methods
+* Elements in the shadow DOM are encapsulated.
+* Hence normal DOM methods won't find any elements that are in the Shadow DOM. Can use the innerHTML property to access the content.
+  * `getElementById()`
+  * `getElementsByClassName()`
+  * `getElementsByTagName()`
+  * `getElementsByTagNameNS()`
+  * `querySelector()`
+  * `querySelectorAll()`
+
+##### Web component -9 (ShadowRoot DOM Methods)
+
+#### JavaScript Encapsulated within the Shadow DOM
+* DOM elements are encapsulated and can't be traversed and manipulated by traditional APIs.
+* Javascript within Shadow DOM is not encapsulated. The Shadow DOM javascript will be attached to the window element.
+* The markup inside the ShadowDOM is protected from manipulation via Javascript in the Light DOM, just because the Shadow DOM Subtree can't be traversed via traditional selectors.
+
+##### Web Component - 10 (Shadow DOM Javascript is not encapsulated)
+
+#### Shadow DOM Insertion Points
+* `<content>` -> creates an insertion point in the shadow DOM. 
+* `<content>` tag - a way to create a declarative API for Shadow DOM - since the selector looks for images that are in the Light DOM of the shadow.
+   `<content select="img">`  - inserts images
+  * If more than one selector matches given piece of content in the shadow host. Then the first one to match wins.
+  * `<content>` -> empty content tag - insert anything not already inserted.
+
+##### Web Component - 11 (Shadow DOM Insertion Points with <content>)
+
+#### Insertion Points vs Distributed Nodes
+* These are related but separate concepts.
+* `<content>` creates an insertion point. Elements from the Light DOM can be distributed alongside the shadow DOM.
+* Elements inserted at this insertion point are called 'distributed nodes'. These elements are merely displayed at the insertion point and are not actually inserted into the Shadow DOM. 
+* Distributed nodes are merely displayed at the insertion point. They are not actually inserted into the shadow DOM.
+* The Distributed Node remains part of the Light DOM.
+* Can't traverse into distributed nodes.
+  `<content></content> ` 
+(Any content that is distributed here can't be traversed (with traditional APIs at least)).
+
+##### Web Component - 12 (Traversing Distributed Nodes)
+
+#### Supported <content> Selectors
+* Type selector - `<content select="p"></content>`
+* Class selector - `<content select=".target"></content>`
+* Attribute selector - `<content select="input type=[text]"></content>`
+* ID selector - `<content select="#target"></content>`
+* Negation pseudo-class - `<content select=":not(.ugly)"></content>`
+* Universal selector - `<content></content>`
+
+##### Web Components 13 (Content Selectors)
+
+#### Shadow Insertion Points
+* As custom elements get more complicated, it can be constraining to utilize a single Shadow Root.
+* `<shadow>` is similar to <content>, but <shadow> is also used for hosting other shadow trees.
+* `<shadow>` allows to declare Shadow DOM insertion points within the Shadow DOM.
+
+##### Web Component 14 (Shadow Insertion Points with <shadow>)
+
+### Import
+* Use the link tag
+ `<link rel="import" href="stuffToImport.html>`
+ `<link rel="import" href="http://othersite.com/import.html">`
